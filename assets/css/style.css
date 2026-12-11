@@ -1,0 +1,151 @@
+/* Paleta roxa da identidade visual (Ouroboros + CI) */
+:root {
+  --bg: #f7f5fb;
+  --surface: #ffffff;
+  --text: #1c1429;
+  --muted: #625a73;
+  --border: #e3ddee;
+  --brand: #1e0f33;          /* roxo escuro: cabeçalho e fundo do símbolo */
+  --tint: #efe8fb;
+  --accent: #a77bf3;        /* lavanda: destaques */
+  --accent-strong: #6a3fc4;   /* roxo médio: links sobre fundo claro */
+  --radius: 10px;
+  --max: 760px;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #130a21;
+    --surface: #1e1230;
+    --text: #ece6f7;
+    --muted: #a99dbf;
+    --border: #33244b;
+    --tint: #2a1a44;
+    --accent: #b993f7;
+    --accent-strong: #c9acff;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 17px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+a { color: var(--accent-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+
+h1, h2, h3 { line-height: 1.25; letter-spacing: -0.01em; }
+h1 { font-size: 2rem; margin: 0 0 0.75rem; }
+h2 { font-size: 1.4rem; margin: 2.5rem 0 0.75rem; }
+h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
+
+.lead { font-size: 1.12rem; color: var(--muted); }
+.muted { color: var(--muted); }
+.meta { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+
+/* Cabeçalho */
+.site-header {
+  background: #1e0f33;
+  color: #f1ebfb;
+  border-bottom: 3px solid var(--accent);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 1rem; flex-wrap: wrap; }
+.site-title { color: #f1ebfb; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; }
+.site-title:hover { color: #fff; }
+.logo-mark { width: 34px; height: 34px; display: block; }
+.site-nav { display: flex; gap: 1.25rem; }
+.site-nav a { color: #cdbfe6; text-decoration: none; font-size: 0.95rem; }
+.site-nav a:hover, .site-nav a.active { color: #fff; border-bottom: 2px solid var(--accent); }
+
+main { padding: 2.5rem 1.25rem 4rem; }
+
+/* Página inicial */
+.hero { padding: 1.5rem 0 1rem; }
+.hero h1 { font-size: 2.3rem; }
+.eyebrow { font-family: var(--mono); font-size: 0.8rem; color: var(--accent-strong); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.75rem; }
+.hero-links { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+
+.button {
+  display: inline-block; padding: 0.6rem 1.1rem; border-radius: 8px;
+  background: var(--brand); color: #f1ebfb; text-decoration: none; font-weight: 600; font-size: 0.95rem;
+  border: 1px solid var(--brand);
+}
+.button:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.button-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+
+/* Cartões de projeto */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.card {
+  display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.1rem; text-decoration: none; color: var(--text); transition: border-color 0.15s, transform 0.15s;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-2px); color: var(--text); }
+.card img { width: 100%; border-radius: 6px; margin-bottom: 0.75rem; }
+.card h3 { margin: 0.5rem 0 0.35rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+.status {
+  display: inline-block; font-family: var(--mono); font-size: 0.72rem; padding: 0.15rem 0.5rem;
+  border-radius: 999px; background: var(--tint); color: var(--text);
+}
+.status-concluido { background: #dcefe2; color: #1d5c34; }
+.status-em-andamento { background: #ece2fd; color: #4b2391; }
+
+.tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tags li { font-family: var(--mono); font-size: 0.78rem; border: 1px solid var(--border); border-radius: 6px; padding: 0.1rem 0.5rem; }
+
+/* Listas de artigos */
+.post-list { list-style: none; padding: 0; }
+.post-list li { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.post-list .meta { margin-right: 0.75rem; }
+.post-list-full p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.93rem; }
+
+/* Artigos */
+.post-header { margin-bottom: 2rem; }
+.hero-img { width: 100%; border-radius: var(--radius); margin-bottom: 2rem; }
+.post-body img { max-width: 100%; border-radius: 6px; }
+
+table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--tint); font-weight: 600; }
+
+code { font-family: var(--mono); font-size: 0.88em; background: var(--tint); padding: 0.1em 0.35em; border-radius: 4px; }
+pre { background: #1a0f2b; color: #e6ece8; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+pre code { background: none; padding: 0; color: inherit; }
+
+blockquote, .callout {
+  margin: 1.5rem 0; padding: 0.9rem 1.1rem; border-left: 3px solid var(--accent);
+  background: var(--surface); border-radius: 0 8px 8px 0;
+}
+
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.5rem 0; }
+
+/* Rodapé */
+.site-footer { border-top: 1px solid var(--border); padding: 1.5rem 0; font-size: 0.88rem; color: var(--muted); }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+.footer-inner p { margin: 0; }
+.footer-links { display: flex; gap: 1rem; }
+
+@media (max-width: 560px) {
+  html { font-size: 16px; }
+  .hero h1 { font-size: 1.8rem; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .button { background: var(--accent); border-color: var(--accent); color: #1e0f33; }
+  .button:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: #1e0f33; }
+  .button-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+  .status-em-andamento { background: #3a2163; color: #e2d4ff; }
+}
