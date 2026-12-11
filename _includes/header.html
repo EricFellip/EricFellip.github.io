@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-title" href="{{ '/' | relative_url }}">
+      <img class="logo-mark" src="{{ '/assets/img/simbolo.svg' | relative_url }}" alt="" width="34" height="34">{{ site.title }}
+    </a>
+    <nav class="site-nav">
+      <a href="{{ '/projetos/' | relative_url }}" {% if page.url contains '/projetos' %}class="active"{% endif %}>Projetos</a>
+      <a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog' %}class="active"{% endif %}>Blog</a>
+      <a href="{{ '/sobre/' | relative_url }}" {% if page.url contains '/sobre' %}class="active"{% endif %}>Sobre</a>
+    </nav>
+  </div>
+</header>
