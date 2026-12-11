@@ -1,15 +1,19 @@
 ---
-title: Pedal de boost baseado no MXR MicroAmp
 slug: boost-microamp
+title: Pedal de boost baseado no MXR MicroAmp
 ordem: 1
 status: Em andamento
 inicio: dezembro de 2026
-resumo: Boost limpo com um amplificador operacional, projetado como plataforma para overdrive e distorção na mesma PCB.
-ferramentas: [KiCad, LTspice, TL072, PCB 2 camadas]
-repositorio: "https://github.com/EricFellip/boost-microamp"
-# imagem: /assets/img/boost-render.png   # descomente quando tiver o render 3D
+resumo: >-
+  Boost limpo com um amplificador operacional, projetado como plataforma para
+  overdrive e distorção na mesma PCB.
+ferramentas:
+  - KiCad
+  - ngspice
+  - TL072
+  - PCB 4 camadas
+repositorio: https://github.com/EricFellip/boost-microamp
 ---
-
 ## Objetivo
 
 Construir um boost limpo baseado no MXR MicroAmp, documentado do esquemático à placa testada. A PCB tem footprints opcionais para diodos de ceifamento e filtros, então a mesma placa vira um overdrive ou uma distorção.
