@@ -1,0 +1,39 @@
+---
+layout: default
+---
+<article class="post projeto">
+  <header class="post-header">
+    <p class="meta">
+      <span class="status status-{{ page.status | slugify }}">{{ page.status }}</span>
+      {% if page.inicio %} · Início: {{ page.inicio }}{% endif %}
+    </p>
+    <h1>{{ page.title }}</h1>
+    {% if page.resumo %}<p class="lead">{{ page.resumo }}</p>{% endif %}
+    {% if page.ferramentas %}
+    <ul class="tags">
+      {% for f in page.ferramentas %}<li>{{ f }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if page.repositorio %}
+    <p><a class="button" href="{{ page.repositorio }}">Arquivos do projeto no GitHub</a></p>
+    {% endif %}
+  </header>
+  {% if page.imagem %}
+  <img class="hero-img" src="{{ page.imagem | relative_url }}" alt="{{ page.title }}">
+  {% endif %}
+  <div class="post-body">
+    {{ content }}
+  </div>
+
+  {% assign artigos = site.posts | where: "projeto", page.slug %}
+  {% if artigos.size > 0 %}
+  <section class="diario">
+    <h2>Diário do projeto</h2>
+    <ul class="post-list">
+      {% for p in artigos reversed %}
+      <li><span class="meta">{{ p.date | date: "%d/%m/%Y" }}</span> <a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</article>

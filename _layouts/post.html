@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-header">
+    <p class="meta">{{ page.date | date: "%d/%m/%Y" }}{% if page.serie %} · Série: {{ page.serie }}{% endif %}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.resumo %}<p class="lead">{{ page.resumo }}</p>{% endif %}
+  </header>
+  <div class="post-body">
+    {{ content }}
+  </div>
+  {% if page.projeto %}
+  {% assign proj = site.projetos | where: "slug", page.projeto | first %}
+  {% if proj %}
+  <aside class="callout">
+    Este artigo faz parte do projeto <a href="{{ proj.url | relative_url }}">{{ proj.title }}</a>.
+  </aside>
+  {% endif %}
+  {% endif %}
+</article>
