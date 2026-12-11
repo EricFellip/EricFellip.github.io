@@ -5,7 +5,7 @@ ordem: 1
 status: Em andamento
 inicio: dezembro de 2026
 resumo: Boost limpo com um amplificador operacional, projetado como plataforma para overdrive e distorção na mesma PCB.
-ferramentas: [KiCad, LTspice, TL071, PCB 2 camadas]
+ferramentas: [KiCad, LTspice, TL072, PCB 2 camadas]
 repositorio: "https://github.com/EricFellip/boost-microamp"
 # imagem: /assets/img/boost-render.png   # descomente quando tiver o render 3D
 ---
@@ -21,7 +21,7 @@ Construir um boost limpo baseado no MXR MicroAmp, documentado do esquemático à
 | Ganho máximo | 20,8× (26,4 dB) | — |
 | Ganho mínimo | 1,06× (0,5 dB) | — |
 | Impedância de entrada | ≈ 6,8 MΩ | — |
-| Impedância de saída | ≈ 539 Ω | — |
+| Impedância de saída | ≈ 450 Ω | — |
 | Resposta em frequência | Plana de 20 Hz a 20 kHz | — |
 | Alimentação | 9 V, centro negativo | — |
 
