@@ -1,0 +1,181 @@
+# Configuração do Pages CMS (https://app.pagescms.org)
+# Define o que pode ser editado pela interface visual. O design (layouts,
+# CSS e página inicial) continua sendo editado no código.
+
+settings:
+  content:
+    merge: true   # mantém campos do front matter que não aparecem no formulário
+
+media:
+  input: assets/img
+  output: /assets/img
+
+content:
+  # ---------------------------------------------------------------- Artigos
+  - name: posts
+    label: Artigos
+    type: collection
+    path: _posts
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{primary}.md"
+    create:
+      label: Novo artigo
+    view:
+      fields: [title, serie, projeto]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Data de publicação
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: resumo
+        label: Resumo
+        type: text
+        description: "Uma frase que aparece na lista do blog."
+      - name: serie
+        label: Série
+        type: string
+        description: "Opcional. Ex.: Projeto de PCB do zero no KiCad"
+      - name: projeto
+        label: Projeto relacionado
+        type: string
+        description: "Opcional. Nome do arquivo do projeto sem o .md (ex.: boost-microamp). Liga o artigo ao diário do projeto."
+      - name: math
+        label: Tem fórmulas
+        type: boolean
+        default: false
+        description: "Marque se o artigo usa fórmulas em LaTeX entre $$."
+      - name: body
+        label: Texto
+        type: rich-text
+        options:
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }
+            - { start: '$$', end: '$$' }
+
+  # -------------------------------------------------------------- Rascunhos
+  - name: drafts
+    label: Rascunhos
+    type: collection
+    path: _drafts
+    format: yaml-frontmatter
+    filename:
+      template: "{primary}.md"
+      field: create
+    create:
+      label: Novo rascunho
+    view:
+      fields: [title, serie]
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: resumo
+        label: Resumo
+        type: text
+      - name: serie
+        label: Série
+        type: string
+      - name: projeto
+        label: Projeto relacionado
+        type: string
+        description: "Nome do arquivo do projeto sem o .md (ex.: boost-microamp)."
+      - name: math
+        label: Tem fórmulas
+        type: boolean
+        default: false
+      - name: body
+        label: Texto
+        type: rich-text
+        options:
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }
+            - { start: '$$', end: '$$' }
+
+  # --------------------------------------------------------------- Projetos
+  - name: projetos
+    label: Projetos
+    type: collection
+    path: _projetos
+    format: yaml-frontmatter
+    filename:
+      template: "{primary}.md"
+      field: create
+    create:
+      label: Novo projeto
+    view:
+      fields: [title, status, ordem]
+      default:
+        sort: ordem
+        order: asc
+    fields:
+      - name: title
+        label: Nome do projeto
+        type: string
+        required: true
+      - name: ordem
+        label: Ordem na lista
+        type: number
+        default: 1
+        description: "1 aparece primeiro."
+      - name: status
+        label: Status
+        type: select
+        default: Em andamento
+        options:
+          values: [Em andamento, Concluído]
+      - name: inicio
+        label: Início
+        type: string
+        description: "Ex.: dezembro de 2026"
+      - name: resumo
+        label: Resumo
+        type: text
+        description: "Uma frase para o cartão do projeto."
+      - name: ferramentas
+        label: Ferramentas e componentes
+        type: string
+        list: true
+      - name: repositorio
+        label: Repositório no GitHub
+        type: string
+        description: "Link completo, ex.: https://github.com/EricFellip/boost-microamp"
+      - name: imagem
+        label: Imagem principal
+        type: image
+        description: "Render 3D ou foto da placa."
+      - name: body
+        label: Descrição
+        type: rich-text
+        options:
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }
+
+  # ---------------------------------------------------------- Página Sobre
+  - name: sobre
+    label: Página Sobre
+    type: file
+    path: sobre.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Título
+        type: string
+      - name: body
+        label: Texto
+        type: rich-text
+        options:
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }
