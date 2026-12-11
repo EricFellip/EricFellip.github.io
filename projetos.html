@@ -1,0 +1,19 @@
+---
+layout: default
+title: Projetos
+permalink: /projetos/
+---
+<h1>Projetos</h1>
+<p class="lead">Cada projeto tem os arquivos abertos no GitHub (esquemático, layout, simulação) e um diário com as etapas, os testes e os erros encontrados.</p>
+
+<div class="card-grid">
+  {% assign projetos = site.projetos | sort: "ordem" %}
+  {% for p in projetos %}
+  <a class="card" href="{{ p.url | relative_url }}">
+    {% if p.imagem %}<img src="{{ p.imagem | relative_url }}" alt="">{% endif %}
+    <span class="status status-{{ p.status | slugify }}">{{ p.status }}</span>
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.resumo }}</p>
+  </a>
+  {% endfor %}
+</div>

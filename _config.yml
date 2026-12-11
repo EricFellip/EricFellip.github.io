@@ -1,0 +1,56 @@
+# Configuração do site. Depois de editar este arquivo, o GitHub Pages
+# reconstrói o site sozinho em 1 ou 2 minutos.
+
+title: Eric Fellip
+description: >-
+  Projeto de PCB, eletrônica analógica e sistemas embarcados.
+  Projetos documentados do esquemático à placa testada.
+author: Eric Fellip
+lang: pt-BR
+# Imagem usada quando o site é compartilhado no LinkedIn, WhatsApp etc.
+image: /assets/img/simbolo-compartilhamento.png
+
+# Endereço do site (repositório EricFellip.github.io)
+url: "https://ericfellip.github.io"
+baseurl: ""
+
+# Links que aparecem no topo e no rodapé
+social:
+  linkedin: "https://www.linkedin.com/in/ericfellip"
+  github: "https://github.com/EricFellip"
+  email: ""   # opcional: coloque seu e-mail se quiser que apareça
+
+# Plugins suportados nativamente pelo GitHub Pages
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+markdown: kramdown
+kramdown:
+  math_engine: mathjax   # o kramdown marca as fórmulas e o KaTeX as desenha no navegador
+  syntax_highlighter: rouge
+
+permalink: /blog/:year/:month/:title/
+
+collections:
+  projetos:
+    output: true
+    permalink: /projetos/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: projetos
+    values:
+      layout: projeto
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

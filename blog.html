@@ -1,0 +1,21 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+---
+<h1>Blog</h1>
+<p class="lead">Conceitos de projeto de PCB e eletrônica analógica, explicados com simulação, medição e layout.</p>
+
+{% if site.posts.size > 0 %}
+<ul class="post-list post-list-full">
+  {% for post in site.posts %}
+  <li>
+    <span class="meta">{{ post.date | date: "%d/%m/%Y" }}{% if post.serie %} · {{ post.serie }}{% endif %}</span>
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    {% if post.resumo %}<p>{{ post.resumo }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">O primeiro artigo sai em breve.</p>
+{% endif %}

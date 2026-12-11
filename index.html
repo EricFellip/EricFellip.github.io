@@ -1,0 +1,47 @@
+---
+layout: default
+title: Início
+---
+<section class="hero">
+  <p class="eyebrow">Engenheiro Eletrônico · Formando em Engenharia Elétrica</p>
+  <h1>Projeto placas de circuito impresso, do esquemático à placa testada.</h1>
+  <p class="lead">
+    Trabalho com eletrônica analógica e sistemas embarcados, com foco em projeto de PCB.
+    Aqui documento meus projetos e explico os conceitos por trás de cada decisão.
+  </p>
+  <p class="hero-links">
+    <a class="button" href="{{ '/projetos/' | relative_url }}">Ver projetos</a>
+    <a class="button button-ghost" href="{{ site.social.linkedin }}">LinkedIn</a>
+  </p>
+</section>
+
+<section>
+  <h2>Projetos</h2>
+  <div class="card-grid">
+    {% assign projetos = site.projetos | sort: "ordem" %}
+    {% for p in projetos limit: 3 %}
+    <a class="card" href="{{ p.url | relative_url }}">
+      {% if p.imagem %}<img src="{{ p.imagem | relative_url }}" alt="">{% endif %}
+      <span class="status status-{{ p.status | slugify }}">{{ p.status }}</span>
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.resumo }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Artigos recentes</h2>
+  {% if site.posts.size > 0 %}
+  <ul class="post-list">
+    {% for post in site.posts limit: 5 %}
+    <li>
+      <span class="meta">{{ post.date | date: "%d/%m/%Y" }}</span>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">O primeiro artigo sai em breve.</p>
+  {% endif %}
+</section>
